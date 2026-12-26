@@ -15,22 +15,23 @@ if(!box){ /* 官网页面：内置浏览器里点下载按钮，先进入中转�
 
 /* 中转页 */
 var zh=/^zh/i.test(navigator.language||'zh'), store=box.getAttribute('data-store');
-var t=zh?{open:'在 Safari 中打开',store:'前往 App Store 下载',copy:'复制链接',copied:'已复制，请打开 Safari 粘贴访问',fail:'复制失败，请长按下面的链接复制',
+var t=zh?{open:'在 Safari 中打开',store:'前往 App Store 下载',copy:'复制链接',copied:'已复制，请打开 Safari 粘贴访问',fail:'复制失败，请点右上角菜单里的“复制链接”',
  wechat:'点右上角“···”，选择“在浏览器打开”，即可跳转到 App Store',tiktok:'点下面的按钮。如果没有反应，点右上角“···”选择“在浏览器打开”，或复制链接到 Safari',other:'点右上角菜单，选择“在浏览器打开”，或复制链接到 Safari',
  android:'这款应用只支持 iPhone 和 iPad，请在苹果设备上打开本页。',go:'正在打开 App Store，如果没有跳转请点按钮。'}
-:{open:'Open in Safari',store:'Download on the App Store',copy:'Copy link',copied:'Copied. Open Safari and paste it.',fail:'Could not copy. Press and hold the link below.',
+:{open:'Open in Safari',store:'Download on the App Store',copy:'Copy link',copied:'Copied. Open Safari and paste it.',fail:'Could not copy. Use “Copy link” in the top-right menu.',
  wechat:'Tap "···" at the top right and choose "Open in Browser" to get to the App Store.',tiktok:'Tap the button below. If nothing happens, tap "···" and choose "Open in browser", or copy the link into Safari.',other:'Open the menu at the top right and choose "Open in browser", or copy the link into Safari.',
  android:'This app is for iPhone and iPad only. Open this page on an Apple device.',go:'Opening the App Store. If nothing happens, tap the button.'};
 document.documentElement.lang=zh?'zh-CN':'en';
 var tip=document.getElementById('tip'),btn=document.getElementById('go'),copy=document.getElementById('copy'),link=document.getElementById('url');
 link.textContent=location.href.split('#')[0];
+link.hidden=true; /* 地址不显示，只用于复制 */
 copy.textContent=t.copy;
 function fail(){tip.textContent=t.fail}
 function legacy(){var x=document.createElement('textarea');x.value=link.textContent;document.body.appendChild(x);x.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}x.remove();ok?tip.textContent=t.copied:fail()}
 copy.onclick=function(){navigator.clipboard?navigator.clipboard.writeText(link.textContent).then(function(){tip.textContent=t.copied},legacy):legacy()};
 
 if(android){tip.textContent=t.android;btn.hidden=true;return}
-if(!inapp){btn.textContent=t.store;btn.href=store;copy.hidden=true;link.hidden=true;
+if(!inapp){btn.textContent=t.store;btn.href=store;copy.hidden=true;
   if(ios){tip.textContent=t.go;location.replace(store)} return}
 
 document.body.classList.add('inapp');
