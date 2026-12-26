@@ -1,4 +1,8 @@
 (function(){
+var dlg=document.getElementById('qrd');
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-qr]');
+ if(b){dlg.querySelector('h3').textContent=b.dataset.name;dlg.querySelector('img').src=b.dataset.qr;if(dlg.showModal)dlg.showModal();else location.href=b.dataset.qr}
+ else if(e.target===dlg)dlg.close()});
 var cards=[].slice.call(document.querySelectorAll('.card[data-cat]')),q=document.getElementById('q'),cat='all';
 function apply(){var k=q.value.trim().toLowerCase(),n=0;cards.forEach(function(c){var ok=(cat==='all'||c.dataset.cat===cat)&&c.dataset.text.indexOf(k)>-1;c.hidden=!ok;if(ok)n++});document.getElementById('empty').hidden=n>0}
 if(q){q.addEventListener('input',apply);[].forEach.call(document.querySelectorAll('.chips button'),function(b,_,all){b.addEventListener('click',function(){cat=b.dataset.cat;[].forEach.call(all,function(x){x.setAttribute('aria-pressed',x===b)});apply()})})}
